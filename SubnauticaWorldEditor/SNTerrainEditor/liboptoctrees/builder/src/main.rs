@@ -46,7 +46,7 @@ enum Command {
         pgo: bool,
 
         /// Compare performance between target CPUs instead of against a baseline
-        #[arg(long, conflicts_with_all = ["cmp", "base"])]
+        #[arg(long, conflicts_with_all = ["cmp", "base", "load"])]
         cpus: bool,
 
         /// Compare performance against the current baseline without saving
@@ -56,6 +56,10 @@ enum Command {
         /// Save and compare performance against a named baseline
         #[arg(long, value_parser = parse_criterion_arg)]
         base: Option<String>,
+
+        /// Load a named baseline to compare instead of running benchmarks
+        #[arg(long, value_parser = parse_criterion_arg)]
+        load: Option<String>,
 
         /// Filter benchmarks to run
         #[arg(value_parser = parse_criterion_arg)]
@@ -78,16 +82,19 @@ fn run(args: Cli) -> anyhow::Result<()> {
         Command::Build { dev: false, pgo: true } => build_pgo(ci)?,
         Command::Build { dev: true, pgo: true } => unreachable!(),
         Command::Test { } => test(ci)?,
-        Command::Bench { pgo: false, cpus: false, cmp, base, filter }
-            => bench(ci, Baseline::new(cmp, base.as_deref()), filter.as_deref())?,
-        Command::Bench { pgo: false, cpus: true, cmp: false, base: None, filter }
+        Command::Bench { pgo: false, cpus: false, cmp, base, load, filter }
+            => bench(ci, Baseline::new(cmp, base.as_deref(), load.as_deref()), filter.as_deref())?,
+        Command::Bench { pgo: false, cpus: true, cmp: false, base: None, load: None, filter }
             => bench(ci, Baseline::cpus(), filter.as_deref())?,
-        Command::Bench { pgo: true, cpus: false, cmp, base, filter }
-            => bench_pgo(ci, Baseline::new(cmp, base.as_deref()), filter.as_deref())?,
-        Command::Bench { pgo: true, cpus: true, cmp: false, base: None, filter }
+        Command::Bench { pgo: true, cpus: false, cmp, base, load, filter }
+            => bench_pgo(
+                ci, Baseline::new(cmp, base.as_deref(), load.as_deref()), filter.as_deref(),
+            )?,
+        Command::Bench { pgo: true, cpus: true, cmp: false, base: None, load: None, filter }
             => bench_pgo(ci, Baseline::cpus(), filter.as_deref())?,
         Command::Bench { cpus: true, cmp: true, .. } |
-        Command::Bench { cpus: true, base: Some(_), .. } => unreachable!(),
+        Command::Bench { cpus: true, base: Some(_), .. } |
+        Command::Bench { cpus: true, load: Some(_), .. } => unreachable!(),
     }
 
     let elapsed = timer.elapsed().as_secs_f32();
@@ -370,24 +377,30 @@ fn recursive_wipe_dir_anchored(dir: &Path, wipe: &str, depth: usize) -> anyhow::
 
 enum Baseline<'b> {
     Cpus,
-    Baseline { cmp: bool, base: &'b str },
+    Baseline { cmp: bool, base: &'b str, load: Option<&'b str> },
 }
 
 impl<'b> Baseline<'b> {
-    fn new(cmp: bool, base: Option<&'b str>) -> Self {
+    fn new(cmp: bool, base: Option<&'b str>, load: Option<&'b str>) -> Self {
         let base = base.unwrap_or("base");
-        Baseline::Baseline { cmp, base }
+        Baseline::Baseline { cmp, base, load }
     }
 
     fn cpus() -> Self { Baseline::Cpus }
 
     fn criterion_args(&self, cpu: Cpu) -> impl IntoIterator<Item = String> {
         match self {
-            Baseline::Cpus => ["--save-baseline".to_owned(), "builder/cpus".to_owned()],
-            Baseline::Baseline { cmp, base } => {
-                let flag = if *cmp { "--baseline-lenient" } else { "--save-baseline" };
-                let arg = format!("builder/cpu-{cpu}/{base}");
-                [flag.to_owned(), arg]
+            Baseline::Cpus => vec!["--save-baseline".to_owned(), "builder/cpus".to_owned()],
+            Baseline::Baseline { cmp, base, load } => {
+                let base_flag = if *cmp { "--baseline-lenient" } else { "--save-baseline" };
+                let base_arg = format!("builder/cpu-{cpu}/{base}");
+                if let Some(load) = load {
+                    let load_flag = "--load-baseline";
+                    let load_arg = format!("builder/cpu-{cpu}/{load}");
+                    vec![load_flag.to_owned(), load_arg, base_flag.to_owned(), base_arg]
+                } else {
+                    vec![base_flag.to_owned(), base_arg]
+                }
             },
         }
     }
