@@ -4,9 +4,9 @@ version = 4
 
 [[package]]
 name = "ahash"
-version = "0.8.14"
+version = "0.8.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "54dae3d1d7b8956f3506c4e999a74e77f932a59153ccf38ab8cf96db74bb9dc0"
+checksum = "3019c0b8d883a8a17df3129e417ef463c087807d245e8881a31d583dee1c0519"
 dependencies = [
  "cfg-if",
  "getrandom",
@@ -900,7 +900,7 @@ checksum = "3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59"
 [[package]]
 name = "sn-terrain"
 version = "0.0.0"
-source = "git+https://github.com/Esper89/sn-terrain?rev=fdb6b407#fdb6b407d64cbc13214f4b1412ec74e2b0132d6a"
+source = "git+https://github.com/Esper89/sn-terrain?rev=b895fb22#b895fb22fadaf534e30d457af11f6d5c06a58ccd"
 dependencies = [
  "ahash",
  "bytemuck",
