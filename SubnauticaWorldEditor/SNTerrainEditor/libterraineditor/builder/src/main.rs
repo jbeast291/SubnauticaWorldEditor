@@ -163,7 +163,7 @@ fn cdylib_build(
     cmd.arg("+stable");
     cmd.args(target.cargo_build_tool().args());
     cmd.args([
-        "--package", "optoctrees-cdylib",
+        "--package", "terraineditor-cdylib",
         "--profile", if dev { "dev" } else { "release" },
         "--target", target.cli_tuple(),
     ]);
@@ -173,9 +173,9 @@ fn cdylib_build(
     let out_tuple = target.out_tuple();
     let profile_dir = if dev { "debug" } else { "release" };
     let (prefix, suffix) = (target.cdylib_prefix(), target.cdylib_suffix());
-    let src = format!("target/{out_tuple}/{profile_dir}/{prefix}optoctrees{suffix}");
+    let src = format!("target/{out_tuple}/{profile_dir}/{prefix}terraineditor{suffix}");
 
-    let name = format!("{prefix}optoctrees-{cpu}{suffix}");
+    let name = format!("{prefix}terraineditor-{cpu}{suffix}");
     if !outputs.insert(name.clone()) {
         bail!("multiple builds produced output with file name: {name}")
     }
@@ -203,7 +203,7 @@ fn dispatch_build(
     cmd.arg("+stable");
     cmd.args(target.cargo_build_tool().args());
     cmd.args([
-        "--package", "optoctrees-dispatch",
+        "--package", "terraineditor-dispatch",
         "--profile", if dev { "dev" } else { "release" },
         "--target", target.cli_tuple(),
         "--features", &features,
@@ -214,9 +214,9 @@ fn dispatch_build(
     let out_tuple = target.out_tuple();
     let profile_dir = if dev { "debug" } else { "release" };
     let (prefix, suffix) = (target.cdylib_prefix(), target.cdylib_suffix());
-    let src = format!("target/{out_tuple}/{profile_dir}/{prefix}optoctrees_dispatch{suffix}");
+    let src = format!("target/{out_tuple}/{profile_dir}/{prefix}terraineditor_dispatch{suffix}");
 
-    let name = format!("{prefix}optoctrees{suffix}");
+    let name = format!("{prefix}terraineditor{suffix}");
     if !outputs.insert(name.clone()) {
         bail!("multiple builds produced output with file name: {name}")
     }
@@ -251,7 +251,7 @@ fn rlib_test(ci: bool, target: Target, cpu: Cpu) -> anyhow::Result<()> {
     cmd.env("RUSTFLAGS", format!("-C target-cpu={}", cpu.rustflag_name()));
     cmd.args([
         "+stable", "test",
-        "--package", "optoctrees",
+        "--package", "terraineditor",
         "--target", target.cli_tuple(),
     ]);
     if ci { cmd.arg("--locked"); }
@@ -291,7 +291,7 @@ fn rlib_bench(
     cmd.env("RUSTFLAGS", format!("-C target-cpu={}", cpu.rustflag_name()));
     cmd.args([
         "+stable", "bench",
-        "--package", "optoctrees",
+        "--package", "terraineditor",
         "--target", target.cli_tuple(),
         "--",
     ]);

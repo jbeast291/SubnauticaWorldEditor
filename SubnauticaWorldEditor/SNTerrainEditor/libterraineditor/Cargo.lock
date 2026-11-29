@@ -591,46 +591,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "optoctrees"
-version = "0.0.0"
-dependencies = [
- "build-rs",
- "bytemuck",
- "criterion",
- "ggmath",
- "opt8tree",
- "optoctrees",
- "wide",
-]
-
-[[package]]
-name = "optoctrees-builder"
-version = "0.0.0"
-dependencies = [
- "anyhow",
- "clap",
- "colored",
- "current_platform",
-]
-
-[[package]]
-name = "optoctrees-cdylib"
-version = "0.0.0"
-dependencies = [
- "optoctrees",
-]
-
-[[package]]
-name = "optoctrees-dispatch"
-version = "0.0.0"
-dependencies = [
- "anyhow",
- "libloading",
- "once_cell",
- "process_path",
-]
-
-[[package]]
 name = "page_size"
 version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -951,6 +911,46 @@ dependencies = [
  "proc-macro2",
  "quote",
  "unicode-ident",
+]
+
+[[package]]
+name = "terraineditor"
+version = "0.0.0"
+dependencies = [
+ "build-rs",
+ "bytemuck",
+ "criterion",
+ "ggmath",
+ "opt8tree",
+ "terraineditor",
+ "wide",
+]
+
+[[package]]
+name = "terraineditor-builder"
+version = "0.0.0"
+dependencies = [
+ "anyhow",
+ "clap",
+ "colored",
+ "current_platform",
+]
+
+[[package]]
+name = "terraineditor-cdylib"
+version = "0.0.0"
+dependencies = [
+ "terraineditor",
+]
+
+[[package]]
+name = "terraineditor-dispatch"
+version = "0.0.0"
+dependencies = [
+ "anyhow",
+ "libloading",
+ "once_cell",
+ "process_path",
 ]
 
 [[package]]

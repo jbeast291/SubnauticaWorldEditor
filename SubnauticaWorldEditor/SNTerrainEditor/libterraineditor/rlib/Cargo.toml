@@ -1,5 +1,5 @@
 [package]
-name = "optoctrees"
+name = "terraineditor"
 edition = "2024"
 
 [lib]
@@ -27,4 +27,4 @@ build-rs = "0.3"
 
 [dev-dependencies]
 criterion = "0.8"
-optoctrees = { path = ".", features = ["__bench"] }
+terraineditor = { path = ".", features = ["__bench"] }

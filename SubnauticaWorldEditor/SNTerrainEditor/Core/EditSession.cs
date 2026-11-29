@@ -72,7 +72,7 @@ internal class EditSession : IDisposable
             ManagedOctree octree = batch.octrees.Get(octreeLocalIndex);
             NativeArray<byte> old = octree.arr;
             Int3 gridBlockPos = batchBlockPos + (octreeLocalIndex * 32);
-            octree.arr = LibOptoctrees.OctreeAddSphere(
+            octree.arr = LibTerrainEditor.OctreeAddSphere(
                 octree: old,
                 gridBlockPos, opBlockCenter: gridBlockPos + new Int3(16), radius: (int) radius
             );

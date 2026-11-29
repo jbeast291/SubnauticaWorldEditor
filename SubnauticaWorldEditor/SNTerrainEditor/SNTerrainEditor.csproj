@@ -35,15 +35,15 @@
         <PropertyGroup>
             <CargoCmd>cargo +stable run</CargoCmd>
             <CargoCmd Condition="'$(CI)' == 'true'">$(CargoCmd) --locked</CargoCmd>
-            <CargoCmd>$(CargoCmd) --package optoctrees-builder --</CargoCmd>
+            <CargoCmd>$(CargoCmd) --package terraineditor-builder --</CargoCmd>
             <CargoCmd Condition="'$(CI)' == 'true'">$(CargoCmd) --ci</CargoCmd>
             <CargoCmd>$(CargoCmd) build</CargoCmd>
             <CargoCmd Condition="'$(Configuration)' == 'Debug'">$(CargoCmd) --dev</CargoCmd>
         </PropertyGroup>
-        <Exec WorkingDirectory="$(MSBuildProjectDirectory)/liboptoctrees" Command="$(CargoCmd)"/>
+        <Exec WorkingDirectory="$(MSBuildProjectDirectory)/libterraineditor" Command="$(CargoCmd)"/>
         <ItemGroup>
             <CargoBuilderOutput
-                Include="$(MSBuildProjectDirectory)/liboptoctrees/target/builder/**/*"
+                Include="$(MSBuildProjectDirectory)/libterraineditor/target/builder/**/*"
             />
         </ItemGroup>
         <Copy

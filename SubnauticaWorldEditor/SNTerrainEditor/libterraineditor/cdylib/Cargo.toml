@@ -1,0 +1,11 @@
+[package]
+name = "terraineditor-cdylib"
+edition = "2024"
+
+[lib]
+name = "terraineditor"
+crate-type = ["cdylib"]
+doc = false
+
+[dependencies]
+terraineditor = { path = "../rlib" }

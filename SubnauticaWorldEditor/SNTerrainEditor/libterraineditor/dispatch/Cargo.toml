@@ -1,5 +1,5 @@
 [package]
-name = "optoctrees-dispatch"
+name = "terraineditor-dispatch"
 edition = "2024"
 
 [lib]

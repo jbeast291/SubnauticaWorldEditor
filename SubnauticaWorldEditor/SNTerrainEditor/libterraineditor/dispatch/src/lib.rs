@@ -12,11 +12,11 @@ compile_error!("dispatcher only supported for x64");
 compile_error!("specify at least one target cpu");
 
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn init_liboptoctrees(init: *const ffi::c_void) -> *mut ffi::c_void {
+pub unsafe extern "C" fn init_libterraineditor(init: *const ffi::c_void) -> *mut ffi::c_void {
     match get_cdylib_init_func() {
         Ok(func) => unsafe { func(init) },
         Err(err) => {
-            eprintln!("[liboptoctrees] error: {err}");
+            eprintln!("[libterraineditor] error: {err}");
             ptr::null_mut()
         },
     }
@@ -30,9 +30,9 @@ fn get_cdylib_init_func() -> anyhow::Result<&'static InitFunction> {
         static DYLIB: OnceLock<(&str, libloading::Library)> = OnceLock::new();
         let (name, dylib) = DYLIB.get_or_try_init(load_cdylib)?;
 
-        let func = unsafe { dylib.get::<InitFunction>(c"init_liboptoctrees") };
+        let func = unsafe { dylib.get::<InitFunction>(c"init_libterraineditor") };
         func.map_err(|err| anyhow!(
-            "failed to load expected function 'init_liboptoctrees' from native library '{name}' \
+            "failed to load expected function 'init_libterraineditor' from native library '{name}' \
             because: {err}",
         ))
     })
@@ -43,25 +43,25 @@ fn load_cdylib() -> anyhow::Result<(&'static str, libloading::Library)> {
     let Some(cpu) = Cpu::current() else { bail!("cpu does not support required instructions") };
     let name = cfg_select! {
         target_os = "linux" => match cpu {
-            #[cfg(feature = "cpu-native")] Cpu::Native => "liboptoctrees-native.so",
-            #[cfg(feature = "cpu-x86-64-v1")] Cpu::X64V1 => "liboptoctrees-x86-64-v1.so",
-            #[cfg(feature = "cpu-x86-64-v2")] Cpu::X64V2 => "liboptoctrees-x86-64-v2.so",
-            #[cfg(feature = "cpu-x86-64-v3")] Cpu::X64V3 => "liboptoctrees-x86-64-v3.so",
-            #[cfg(feature = "cpu-x86-64-v4")] Cpu::X64V4 => "liboptoctrees-x86-64-v4.so",
+            #[cfg(feature = "cpu-native")] Cpu::Native => "libterraineditor-native.so",
+            #[cfg(feature = "cpu-x86-64-v1")] Cpu::X64V1 => "libterraineditor-x86-64-v1.so",
+            #[cfg(feature = "cpu-x86-64-v2")] Cpu::X64V2 => "libterraineditor-x86-64-v2.so",
+            #[cfg(feature = "cpu-x86-64-v3")] Cpu::X64V3 => "libterraineditor-x86-64-v3.so",
+            #[cfg(feature = "cpu-x86-64-v4")] Cpu::X64V4 => "libterraineditor-x86-64-v4.so",
         },
         target_os = "windows" => match cpu {
-            #[cfg(feature = "cpu-native")] Cpu::Native => "optoctrees-native.dll",
-            #[cfg(feature = "cpu-x86-64-v1")] Cpu::X64V1 => "optoctrees-x86-64-v1.dll",
-            #[cfg(feature = "cpu-x86-64-v2")] Cpu::X64V2 => "optoctrees-x86-64-v2.dll",
-            #[cfg(feature = "cpu-x86-64-v3")] Cpu::X64V3 => "optoctrees-x86-64-v3.dll",
-            #[cfg(feature = "cpu-x86-64-v4")] Cpu::X64V4 => "optoctrees-x86-64-v4.dll",
+            #[cfg(feature = "cpu-native")] Cpu::Native => "terraineditor-native.dll",
+            #[cfg(feature = "cpu-x86-64-v1")] Cpu::X64V1 => "terraineditor-x86-64-v1.dll",
+            #[cfg(feature = "cpu-x86-64-v2")] Cpu::X64V2 => "terraineditor-x86-64-v2.dll",
+            #[cfg(feature = "cpu-x86-64-v3")] Cpu::X64V3 => "terraineditor-x86-64-v3.dll",
+            #[cfg(feature = "cpu-x86-64-v4")] Cpu::X64V4 => "terraineditor-x86-64-v4.dll",
         },
         target_os = "macos" => match cpu {
-            #[cfg(feature = "cpu-native")] Cpu::Native => "liboptoctrees-native.dylib",
-            #[cfg(feature = "cpu-x86-64-v1")] Cpu::X64V1 => "liboptoctrees-x86-64-v1.dylib",
-            #[cfg(feature = "cpu-x86-64-v2")] Cpu::X64V2 => "liboptoctrees-x86-64-v2.dylib",
-            #[cfg(feature = "cpu-x86-64-v3")] Cpu::X64V3 => "liboptoctrees-x86-64-v3.dylib",
-            #[cfg(feature = "cpu-x86-64-v4")] Cpu::X64V4 => "liboptoctrees-x86-64-v4.dylib",
+            #[cfg(feature = "cpu-native")] Cpu::Native => "libterraineditor-native.dylib",
+            #[cfg(feature = "cpu-x86-64-v1")] Cpu::X64V1 => "libterraineditor-x86-64-v1.dylib",
+            #[cfg(feature = "cpu-x86-64-v2")] Cpu::X64V2 => "libterraineditor-x86-64-v2.dylib",
+            #[cfg(feature = "cpu-x86-64-v3")] Cpu::X64V3 => "libterraineditor-x86-64-v3.dylib",
+            #[cfg(feature = "cpu-x86-64-v4")] Cpu::X64V4 => "libterraineditor-x86-64-v4.dylib",
         },
         _ => compile_error!("dispatcher only supported for linux, windows, or macos"),
     };

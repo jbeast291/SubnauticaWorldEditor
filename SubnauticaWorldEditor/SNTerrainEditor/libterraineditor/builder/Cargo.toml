@@ -1,5 +1,5 @@
 [package]
-name = "optoctrees-builder"
+name = "terraineditor-builder"
 edition = "2024"
 
 [[bin]]

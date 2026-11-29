@@ -11,7 +11,7 @@ using Unity.Collections.LowLevel.Unsafe;
 
 namespace SNTerrainEditor;
 
-internal static class LibOptoctreesExtensions
+internal static class LibTerrainEditorExtensions
 {
     private static readonly Allocator __backingField
         = EnumHandler.AddEntry<Allocator>("RustSharedOctree");
@@ -21,7 +21,7 @@ internal static class LibOptoctreesExtensions
 }
 
 /// <summary>Interop with Rust native library for efficient octree operations.</summary>
-public unsafe class LibOptoctrees : IDisposable {
+public unsafe class LibTerrainEditor : IDisposable {
     /// <summary>Draw a sphere on an octree, producing a new octree.</summary>
     /// <SAFETY>The provided <paramref name="octree"/> must remain valid for reads and completely
     /// unmodified until this call returns.</SAFETY>
@@ -84,11 +84,11 @@ public unsafe class LibOptoctrees : IDisposable {
         return rustOctree;
     }
 
-    private static LibOptoctrees INSTANCE;
+    private static LibTerrainEditor INSTANCE;
     private readonly LibTable* table;
     private readonly ManualLogSource bepInExLogger;
 
-    static LibOptoctrees() {
+    static LibTerrainEditor() {
         UNITY_ALLOC = UnityAlloc;
         UNITY_FREE = UnityFree;
         BEPINEX_LOG = BepInExLog;
@@ -96,22 +96,22 @@ public unsafe class LibOptoctrees : IDisposable {
         INSTANCE = new();
     }
 
-    private LibOptoctrees() {
+    private LibTerrainEditor() {
         InitTable init = new() {
             alloc = Marshal.GetFunctionPointerForDelegate(UNITY_ALLOC),
             free = Marshal.GetFunctionPointerForDelegate(UNITY_FREE),
             log = Marshal.GetFunctionPointerForDelegate(BEPINEX_LOG),
             flush_log = Marshal.GetFunctionPointerForDelegate(BEPINEX_FLUSH_LOG),
         };
-        table = init_liboptoctrees(&init);
+        table = init_libterraineditor(&init);
         if (table == null) {
             throw new Exception("Native rust code failed to load library");
         }
-        bepInExLogger = Logger.CreateLogSource("Lib📚Optoctrees🧊🌲");
+        bepInExLogger = Logger.CreateLogSource("Lib📚Terrain⛰️Editor🎨");
     }
 
-    [DllImport("optoctrees", CallingConvention = CallingConvention.Cdecl)]
-    private static extern LibTable* init_liboptoctrees(InitTable* init);
+    [DllImport("terraineditor", CallingConvention = CallingConvention.Cdecl)]
+    private static extern LibTable* init_libterraineditor(InitTable* init);
 
     [StructLayout(LayoutKind.Sequential)]
     private struct InitTable {

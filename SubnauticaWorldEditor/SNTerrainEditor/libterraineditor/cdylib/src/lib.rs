@@ -1,5 +1,5 @@
 use std::{ffi, panic, ptr, slice};
-use optoctrees::opt8tree;
+use terraineditor::opt8tree;
 
 #[repr(C)]
 pub struct InitTable {
@@ -63,7 +63,7 @@ pub enum VoxelOpDiscrim {
 }
 
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn init_liboptoctrees(init: *const InitTable) -> *mut LibTable {
+pub unsafe extern "C" fn init_libterraineditor(init: *const InitTable) -> *mut LibTable {
     let init = unsafe { ptr::read(init) };
     let alloc = unsafe { opt8tree::ffi::UnityAlloc::new(init.alloc, init.free) };
 
@@ -82,13 +82,13 @@ pub unsafe extern "C" fn init_liboptoctrees(init: *const InitTable) -> *mut LibT
     let game = match opt8tree::ffi::current_process_game_dir() {
         Ok(game) => game,
         Err(e) => {
-            eprintln!("[liboptoctrees] error: {e}");
+            eprintln!("[libterraineditor] error: {e}");
             return ptr::null_mut()
         },
     };
     let world = opt8tree::WorldCache::new(game);
 
-    let lib = LibOptoctrees { table: init, alloc, world };
+    let lib = LibTerrainEditor { table: init, alloc, world };
     let lib = Box::into_raw(Box::new(lib)).cast::<ffi::c_void>();
 
     let table = LibTable {
@@ -101,7 +101,7 @@ pub unsafe extern "C" fn init_liboptoctrees(init: *const InitTable) -> *mut LibT
     Box::into_raw(Box::new(table))
 }
 
-struct LibOptoctrees {
+struct LibTerrainEditor {
     #[expect(unused)] table: InitTable,
     alloc: opt8tree::ffi::UnityAlloc,
     world: opt8tree::WorldCache,
@@ -109,7 +109,7 @@ struct LibOptoctrees {
 
 unsafe extern "C" fn drop_lib(table: *mut LibTable) {
     let table = unsafe { Box::from_raw(table) };
-    let lib = unsafe { Box::from_raw(table.lib.cast::<LibOptoctrees>()) };
+    let lib = unsafe { Box::from_raw(table.lib.cast::<LibTerrainEditor>()) };
     drop(lib);
     drop(table);
 }
@@ -121,19 +121,19 @@ unsafe extern "C" fn octree_voxel_op(
     discrim: VoxelOpDiscrim,
     op: *const ffi::c_void,
 ) -> Octree {
-    let lib = unsafe { &*lib.cast::<LibOptoctrees>() };
+    let lib = unsafe { &*lib.cast::<LibTerrainEditor>() };
     let octree = unsafe { slice::from_raw_parts(octree.ptr, octree.len) };
     let octree = opt8tree::Octree::new(octree);
     let center = [center.x, center.y, center.z];
 
     let octree = match discrim {
         VoxelOpDiscrim::AddSphere => {
-            let op = unsafe { *op.cast::<optoctrees::AddSphere>() };
-            optoctrees::octree_voxel_op(octree, center, op, lib.alloc)
+            let op = unsafe { *op.cast::<terraineditor::AddSphere>() };
+            terraineditor::octree_voxel_op(octree, center, op, lib.alloc)
         },
         VoxelOpDiscrim::AddPyramid => {
-            let op = unsafe { *op.cast::<optoctrees::AddPyramid>() };
-            optoctrees::octree_voxel_op(octree, center, op, lib.alloc)
+            let op = unsafe { *op.cast::<terraineditor::AddPyramid>() };
+            terraineditor::octree_voxel_op(octree, center, op, lib.alloc)
         },
     };
     let (octree, _) = Box::into_raw_with_allocator(octree.into_nodes());
@@ -145,7 +145,7 @@ unsafe extern "C" fn get_octree_blocking(
     lib: *const ffi::c_void,
     pos: opt8tree::OctreePos,
 ) -> opt8tree::ffi::SharedOctreePtr {
-    let lib = unsafe { &*lib.cast::<LibOptoctrees>() };
+    let lib = unsafe { &*lib.cast::<LibTerrainEditor>() };
     opt8tree::ffi::SharedOctreeExt::into_ptr(lib.world.get_octree_blocking(pos))
 }
 

@@ -16,7 +16,7 @@ public static class OctreePatches
     private static bool PrefixRead(Octree __instance, Int3 batchId)
     {
         Int3 octreeId = (batchId * 5) + __instance.id;
-        __instance.data = LibOptoctrees.GetRustOctreeBlocking(octreeId);
+        __instance.data = LibTerrainEditor.GetRustOctreeBlocking(octreeId);
         return false;
     }
 
