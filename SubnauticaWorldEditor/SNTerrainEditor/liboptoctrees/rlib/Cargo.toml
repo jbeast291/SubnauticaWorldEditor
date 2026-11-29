@@ -28,4 +28,3 @@ build-rs = "0.3"
 [dev-dependencies]
 criterion = "0.8"
 optoctrees = { path = ".", features = ["__bench"] }
-rand = "=0.10.3"
