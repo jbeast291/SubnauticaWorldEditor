@@ -1,12 +1,12 @@
 use std::alloc;
-use sn_terrain::Octree;
+use opt8tree::Octree;
 
 #[cfg(not(target_endian = "little"))]
 compile_error!("big-endian targets are not supported");
 
 mod voxels;
 
-pub use sn_terrain;
+pub use opt8tree;
 
 pub use voxels::{VoxelOp, AddSphere, AddPyramid};
 

@@ -1,6 +1,6 @@
 use std::array;
 use ggmath::Vec3;
-use sn_terrain::{VoxelGrid, Voxel};
+use opt8tree::{VoxelGrid, Voxel};
 use wide::{u16x8, i16x8, i32x8, f32x8};
 
 // TODO: aabb optimizations

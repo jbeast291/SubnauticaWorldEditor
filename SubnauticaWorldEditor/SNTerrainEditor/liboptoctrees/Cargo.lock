@@ -575,6 +575,22 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d6790f58c7ff633d8771f42965289203411a5e5c68388703c06e14f24770b41e"
 
 [[package]]
+name = "opt8tree"
+version = "0.0.0"
+source = "git+https://github.com/Esper89/opt8tree?rev=a7d68bf3#a7d68bf3da48281cc5ff6fc755fda60b65d1ae5f"
+dependencies = [
+ "ahash",
+ "bytemuck",
+ "fearless_simd",
+ "fearless_simd_macros",
+ "gnat",
+ "quick_cache",
+ "seq-macro",
+ "thiserror",
+ "triomphe",
+]
+
+[[package]]
 name = "optoctrees"
 version = "0.0.0"
 dependencies = [
@@ -582,8 +598,8 @@ dependencies = [
  "bytemuck",
  "criterion",
  "ggmath",
+ "opt8tree",
  "optoctrees",
- "sn-terrain",
  "wide",
 ]
 
@@ -896,22 +912,6 @@ name = "smallvec"
 version = "1.16.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59"
-
-[[package]]
-name = "sn-terrain"
-version = "0.0.0"
-source = "git+https://github.com/Esper89/sn-terrain?rev=b895fb22#b895fb22fadaf534e30d457af11f6d5c06a58ccd"
-dependencies = [
- "ahash",
- "bytemuck",
- "fearless_simd",
- "fearless_simd_macros",
- "gnat",
- "quick_cache",
- "seq-macro",
- "thiserror",
- "triomphe",
-]
 
 [[package]]
 name = "stable_deref_trait"

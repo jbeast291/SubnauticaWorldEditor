@@ -1,6 +1,6 @@
 use std::{alloc, hint::black_box, time::Duration};
 use criterion::{Criterion, criterion_main, criterion_group};
-use sn_terrain::Octree;
+use opt8tree::Octree;
 use optoctrees::VoxelOp;
 
 type Group<'c> = criterion::BenchmarkGroup<'c, criterion::measurement::WallTime>;
