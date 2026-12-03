@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
 using BepInEx.Logging;
@@ -240,22 +241,22 @@ public unsafe class LibTerrainEditor : IDisposable {
 
 #pragma warning disable Publicizer001
 #pragma warning disable Harmony003
-    [HarmonyPatch(typeof(NativeArray<byte>), nameof(NativeArray<>.Deallocate))]
+    [HarmonyPatch(typeof(NativeArray<byte>), nameof(NativeArray<>.Deallocate), [])] 
     public class RustNativeArrayDisposal {
-        public static bool Prefix(NativeArray<byte> octree) {
-            if (octree.m_AllocatorLabel != Allocator.RustSharedOctree) {
+        public static bool Prefix(ref NativeArray<byte> __instance) {
+            if (__instance.m_AllocatorLabel != Allocator.RustSharedOctree) {
                 return true;
             }
             SharedOctreePtr sharedOctreePtr = new() {
-                ptr = (byte*)octree.GetUnsafePtr(),
-                len = octree.Length,
+                ptr = (byte*)__instance.GetUnsafePtr(),
+                len = __instance.Length,
             };
             var drop_octree = Marshal.GetDelegateForFunctionPointer<drop_octree>(
                 INSTANCE.table->drop_octree
             );
             drop_octree(INSTANCE.table->lib, sharedOctreePtr);
-            octree.m_Buffer = null;
-            octree.m_Length = 0;
+            __instance.m_Buffer = null;
+            __instance.m_Length = 0;
             return false;
         }
     }
