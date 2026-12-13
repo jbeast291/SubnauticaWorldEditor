@@ -25,6 +25,8 @@
         <PackageReference Include="Subnautica.GameLibs" Version="82304.0.0-r.0"/>
         <PackageReference Include="PolySharp" Version="1.15.0"/>
         <PackageReference Include="Subnautica.Nautilus" Version="1.*-*" PrivateAssets="all"/>
+        <PackageReference Include="Jbeast291.GoatLib" Version="0.0.1" PrivateAssets="all"/>
+        <PackageReference Include="Jbeast291.GoatLib.Generators" Version="0.0.1" PrivateAssets="all"/>
     </ItemGroup>
 
     <!-- custom postbuild copy -->

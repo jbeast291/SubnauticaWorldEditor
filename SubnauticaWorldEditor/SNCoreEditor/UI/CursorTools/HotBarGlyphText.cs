@@ -15,7 +15,7 @@ public class HotBarGlyphText : MonoBehaviour
     
     private void Awake() => themeAssigner.RegisterForOnChange(OnThemeChange);
     
-    private void OnThemeChange(ComponentThemeDefinition themeDefinition)
+    private void OnThemeChange(IComponentThemeDefinition themeDefinition)
     {
         TextThemeDefinition textDefinition = themeDefinition as TextThemeDefinition;
         string text = GenerateHotKeyText(definition);

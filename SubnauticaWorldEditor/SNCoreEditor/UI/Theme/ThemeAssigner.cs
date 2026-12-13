@@ -15,7 +15,7 @@ public sealed class ThemeAssigner : MonoBehaviour
     private RegionThemeMarker _regionThemeMarker;
     [SerializeField] private string graphicKey;
 
-    private Action<ComponentThemeDefinition> onThemeChange;
+    private Action<IComponentThemeDefinition> onThemeChange;
 
     private void OnValidate() => DetermineGraphicKey();
 
@@ -32,7 +32,7 @@ public sealed class ThemeAssigner : MonoBehaviour
 
     public void RegisterForOnChange(Action action) => onThemeChange += _ => action();
     
-    public void RegisterForOnChange(Action<ComponentThemeDefinition> action) => onThemeChange += action;
+    public void RegisterForOnChange(Action<IComponentThemeDefinition> action) => onThemeChange += action;
     
     private void Start()
     {
@@ -41,7 +41,7 @@ public sealed class ThemeAssigner : MonoBehaviour
         AssignTheme(ThemeManager.GetActiveTheme());
     }
 
-    internal void AssignTheme(EditorThemeDefinition editorTheme)
+    internal void AssignTheme(EditorTheme editorTheme)
     {
         if (string.IsNullOrEmpty(graphicKey) || graphicKey == "Unknown") throw new Exception($"Graphic Key ({graphicKey}) is unknown on {gameObject.name}! If no theme is intended for this object remove the assigner!");
 
@@ -49,7 +49,7 @@ public sealed class ThemeAssigner : MonoBehaviour
         while (currentRegion != null)
         {
             RegionThemeDefinition regionTheme = ThemeManager.GetRegionTheme(currentRegion.RegionName);
-            if (regionTheme != null && regionTheme.TryAssignToComponent(gameObject, graphicKey, out ComponentThemeDefinition definition))
+            if (regionTheme != null && regionTheme.TryAssignToComponent(gameObject, graphicKey, out IComponentThemeDefinition definition))
             {
                 onThemeChange?.Invoke(definition);
                 return;

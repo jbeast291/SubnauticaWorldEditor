@@ -2,56 +2,41 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Nautilus.Handlers;
-using SNCoreEditor.UI.Theme.Definitions;
+using SNCoreEditor.CoreWorkspaceStuff;
 using UnityEngine;
 
 namespace SNCoreEditor.UI.Theme;
 
-public sealed class ThemeManager : MonoBehaviour
-{
+public sealed class ThemeManager : MonoBehaviour {
     private static ThemeManager _instance;
-    
-    private static readonly HashSet<EditorThemeDefinition> Themes = new();
-    private static EditorThemeDefinition _activeTheme;
+
+    private static readonly HashSet<EditorTheme> Themes = new();
+    private static EditorTheme _activeTheme;
 
     private static bool CoreThemesRegistered;
 
-    private void Awake()
-    {
-        if (_instance != null)
-        {
+    private void Awake() {
+        if (_instance != null) {
             DestroyImmediate(this);
             throw new Exception("Duplicate ThemeManager detected!");
         }
         _instance = this;
     }
-    
-    internal static void Initialize(WaitScreenHandler.WaitScreenTask task)
-    {
+
+    internal static void Initialize(WaitScreenHandler.WaitScreenTask task) {
         if(CoreThemesRegistered) return;
-        LoadCoreThemes();
+        CoreThemes.CreateCoreThemes();
         SetActiveTheme("SubnauticaTheme");
         CoreThemesRegistered = true;
     }
 
-    private static void LoadCoreThemes()
-    {
-        string[] coreThemeAssetNames = ["SubnauticaTheme", "DarkTheme"];
-        foreach (string coreThemeName in coreThemeAssetNames)
-        {
-            EditorThemeDefinition editorThemeDefinition = Assets.CoreBundle.LoadAsset<EditorThemeDefinition>(coreThemeName);
-            RegisterEditorTheme(editorThemeDefinition);
-        }
-    }
-    
-    public static void RegisterEditorTheme(EditorThemeDefinition theme)
-    {
-        Themes.Add(theme);
+    public static void Register(ThemeBuilder builder) {
+        Themes.Add(builder._editorTheme);
     }
 
     internal static void SetActiveTheme(string name, bool refresh = false)
     {
-        EditorThemeDefinition theme = Themes.FirstOrDefault(t => t.name == name);
+        EditorTheme theme = Themes.FirstOrDefault(t => t._name == name);
         if (theme == null)
         {
             throw new Exception("Invalid theme name attempted to active! Falling back to previous (if it exists)");
@@ -60,10 +45,8 @@ public sealed class ThemeManager : MonoBehaviour
         if (refresh) _instance?.RefreshThemeAssigners();
     }
 
-    internal static RegionThemeDefinition GetRegionTheme(string regionName)
-    {
-        return _activeTheme.regionThemes.FirstOrDefault(definition => definition.regionName == regionName);
-    }
+    internal static EditorTheme.Layer GetRegionTheme(ThemeLayerID regionName)
+        => _activeTheme._layers[regionName];
 
     internal void RefreshThemeAssigners()
     {
@@ -74,5 +57,5 @@ public sealed class ThemeManager : MonoBehaviour
         }
     }
 
-    public static EditorThemeDefinition GetActiveTheme() => _activeTheme;
+    internal static EditorTheme GetActiveTheme() => _activeTheme;
 }
