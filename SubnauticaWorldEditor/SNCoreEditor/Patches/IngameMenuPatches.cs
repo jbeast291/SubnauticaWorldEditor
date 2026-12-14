@@ -3,6 +3,7 @@ using SNCoreEditor.UI;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Object = UnityEngine.Object;
 
 namespace SNCoreEditor.Patches;
 

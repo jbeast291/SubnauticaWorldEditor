@@ -1,7 +1,5 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SNStrucutreEditor", "SNStrucutreEditor\SNStrucutreEditor.csproj", "{A1761B71-4D44-40B5-87E8-F165249CE82B}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SNTerrainEditor", "SNTerrainEditor\SNTerrainEditor.csproj", "{87F2C32A-4CDE-4FDD-B53C-375666CEFBBC}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SNCoreEditor", "SNCoreEditor\SNCoreEditor.csproj", "{30859DD6-DFD9-4B6C-8AFF-21B9AA2F43F5}"
@@ -14,10 +12,6 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{A1761B71-4D44-40B5-87E8-F165249CE82B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{A1761B71-4D44-40B5-87E8-F165249CE82B}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{A1761B71-4D44-40B5-87E8-F165249CE82B}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{A1761B71-4D44-40B5-87E8-F165249CE82B}.Release|Any CPU.Build.0 = Release|Any CPU
 		{87F2C32A-4CDE-4FDD-B53C-375666CEFBBC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{87F2C32A-4CDE-4FDD-B53C-375666CEFBBC}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{87F2C32A-4CDE-4FDD-B53C-375666CEFBBC}.Release|Any CPU.ActiveCfg = Release|Any CPU

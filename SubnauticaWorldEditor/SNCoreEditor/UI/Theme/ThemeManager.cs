@@ -34,9 +34,9 @@ public sealed class ThemeManager : MonoBehaviour {
         Themes.Add(builder._editorTheme);
     }
 
-    internal static void SetActiveTheme(string name, bool refresh = false)
+    private static void SetActiveTheme(string name, bool refresh = false)
     {
-        EditorTheme theme = Themes.FirstOrDefault(t => t._name == name);
+        EditorTheme theme = Themes.FirstOrDefault(t => t.name == name);
         if (theme == null)
         {
             throw new Exception("Invalid theme name attempted to active! Falling back to previous (if it exists)");
@@ -46,7 +46,7 @@ public sealed class ThemeManager : MonoBehaviour {
     }
 
     internal static EditorTheme.Layer GetRegionTheme(ThemeLayerID regionName)
-        => _activeTheme._layers[regionName];
+        => _activeTheme.layers[regionName];
 
     internal void RefreshThemeAssigners()
     {

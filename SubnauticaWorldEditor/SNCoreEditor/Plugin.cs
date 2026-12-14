@@ -5,6 +5,7 @@ using HarmonyLib;
 using Nautilus.Handlers;
 using SNCoreEditor.CoreWorkspaceStuff;
 using SNCoreEditor.Input;
+using SNCoreEditor.UI;
 using SNCoreEditor.UI.Theme;
 using SNCoreEditor.UI.Workspace;
 

@@ -1,8 +1,9 @@
 using System.Collections.Generic;
 using SNCoreEditor.Input;
+using SNCoreEditor.UI.CursorTools.Definitions;
 using SNCoreEditor.UI.Workspace;
 using UnityEngine;
-namespace SNCoreEditor.UI.HotBar;
+namespace SNCoreEditor.UI.CursorTools;
 
 public class HotBarManager : MonoBehaviour
 {

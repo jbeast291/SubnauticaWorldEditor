@@ -1,5 +1,5 @@
 using System.Runtime.Serialization;
-using SNCoreEditor.UI.HotBar.Interfaces;
+using SNCoreEditor.UI.CursorTools.Definitions;
 namespace SNCoreEditor.UI.Workspace;
 
 

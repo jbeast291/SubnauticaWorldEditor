@@ -1,0 +1,10 @@
+ManifestFileVersion: 0
+CRC: 1602042826
+AssetBundleManifest:
+  AssetBundleInfos:
+    Info_0:
+      Name: coreassets
+      Dependencies: {}
+    Info_1:
+      Name: terrainassets
+      Dependencies: {}

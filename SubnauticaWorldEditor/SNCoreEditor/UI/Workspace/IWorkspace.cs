@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using SNCoreEditor.UI.HotBar;
+using SNCoreEditor.UI.CursorTools.Definitions;
 using UnityEngine;
 
 namespace SNCoreEditor.UI.Workspace;

@@ -1,6 +1,5 @@
 using SNCoreEditor.Input;
-using SNCoreEditor.UI.HotBar;
-using SNCoreEditor.UI.HotBar.Interfaces;
+using SNCoreEditor.UI.CursorTools.Definitions;
 using UnityEngine;
 
 namespace SNTerrainEditor.Workspace.Button;

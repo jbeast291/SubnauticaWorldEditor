@@ -1,8 +1,7 @@
 using System;
 using System.Collections.Generic;
-using SNCoreEditor.UI.HotBar.Interfaces;
 using UnityEngine;
-namespace SNCoreEditor.UI.HotBar;
+namespace SNCoreEditor.UI.CursorTools.Definitions;
 
 
 public sealed record CursorToolDefinition(

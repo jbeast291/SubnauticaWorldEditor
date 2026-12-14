@@ -1,4 +1,4 @@
-namespace SNCoreEditor.UI.HotBar.Interfaces;
+namespace SNCoreEditor.UI.CursorTools.Definitions;
 
 
 public interface ICursorTool {

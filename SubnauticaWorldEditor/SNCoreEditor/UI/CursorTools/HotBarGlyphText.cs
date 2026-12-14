@@ -1,27 +1,25 @@
-using System.Text.RegularExpressions;
+using SNCoreEditor.UI.CursorTools.Definitions;
 using SNCoreEditor.UI.Theme;
-using SNCoreEditor.UI.Theme.Definitions.Components;
 using TMPro;
 using UnityEngine;
-namespace SNCoreEditor.UI.HotBar;
+namespace SNCoreEditor.UI.CursorTools;
 
 
-public class HotBarGlyphText : MonoBehaviour
+public class HotBarGlyphText : ThemeAssigner
 {
     [SerializeField] private TextMeshProUGUI ButtonHoverText;
-    [SerializeField] private ThemeAssigner themeAssigner;
-    
+
     internal CursorToolDefinition definition { private get; set; }
-    
-    private void Awake() => themeAssigner.RegisterForOnChange(OnThemeChange);
-    
+
+    //private void Awake() => themeAssigner.RegisterForOnChange(OnThemeChange);
+
     private void OnThemeChange(IComponentThemeDefinition themeDefinition)
     {
         TextThemeDefinition textDefinition = themeDefinition as TextThemeDefinition;
         string text = GenerateHotKeyText(definition);
         ButtonHoverText.text = SetGlyphColors(text, textDefinition);
     }
-    
+
     private static string GenerateHotKeyText(CursorToolDefinition definition)
     {
         string text = "";
@@ -36,6 +34,7 @@ public class HotBarGlyphText : MonoBehaviour
 
     private static string SetGlyphColors(string text, TextThemeDefinition textDefinition)
     {
+        /*
         string newColorHex = ColorUtility.ToHtmlStringRGBA(textDefinition.GetInputGlyphColor());
 
         return Regex.Replace(
@@ -43,5 +42,7 @@ public class HotBarGlyphText : MonoBehaviour
             @"color=#?[0-9A-Fa-f]{6,8}",
             $"color=#{newColorHex}"
         );
+        */
+        return "";
     }
 }

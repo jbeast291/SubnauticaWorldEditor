@@ -47,18 +47,18 @@ public sealed class ThemeBuilder {
 }
 
 internal sealed class EditorTheme(string name) {
-    internal readonly string _name = name;
-    internal Dictionary<ThemeLayerID, Layer> _layers = new();
+    internal readonly string name = name;
+    internal Dictionary<ThemeLayerID, Layer> layers = new();
 
     internal Layer AddLayer(ThemeLayerID layerID) {
         Layer layer = new(layerID);
-        _layers.Add(layerID, layer);
+        layers.Add(layerID, layer);
         return layer;
     }
 
     internal sealed class Layer(ThemeLayerID layerID) {
         internal ThemeLayerID _layerID = layerID;
-        internal Dictionary<Type, IComponentThemeDefinition> _themeDefinitions;
+        internal Dictionary<Type, IComponentThemeDefinition> _themeDefinitions = new();
     }
 }
 
@@ -91,7 +91,7 @@ public sealed class TextThemeDefinition : IComponentThemeDefinition {
     public Color inputGlyphColor { get; init; } = new Color32(173, 248, 255, 255);
 }
 
-internal sealed class ScrollbarThemeDefinition : IComponentThemeDefinition {
+public sealed class ScrollbarThemeDefinition : IComponentThemeDefinition {
     public Sprite baseSprite { get; init; }
     public Sprite highlightedSprite { get; init; }
     public Sprite pressedSprite { get; init; }

@@ -1,10 +1,9 @@
-using System;
-using System.Collections;
-using Nautilus.Handlers;
-using SNCoreEditor.UI;
+using GoatLib.PrefabInitialization;
+using SNCoreEditor.UI.Theme;
 using UnityEngine;
 
-namespace SNCoreEditor;
+
+namespace SNCoreEditor.UI;
 
 internal static class CanvasInitializer
 {
@@ -16,6 +15,26 @@ internal static class CanvasInitializer
         if (request.asset == null) throw new Exception("Failed to load editor canvas!");
 
         GameObject gameObject = UWE.Utils.InstantiateDeactivated(request.asset as GameObject);
-        gameObject.GetComponent<EditorCanvasManager>().OnInstantiate();
+
+        gameObject.StartBuilder()
+            .Add("CursorManager")
+            .Add("BackgroundRaycastCatcher", t=>t
+                .Add("LeftHotBar")
+            )
+            .Add("HotBars")
+            .Add("Windowing")
+            .Add("AlwaysOnTop")
+            .Add("TooltipManager", t=>t
+                .Add("TooltipParent", t=>t
+                    .Add("Tooltip", t=>t
+                        .Add("TooltipText")
+                    )
+                )
+            );
+
+        yield return gameObject.StartPrefabScriptModification(m => m
+            .AddScript<EditorCanvasManager>("EditorCanvasManager")
+            .AddScript<ThemeManager>("ThemeManager")
+        );
     }
 }
